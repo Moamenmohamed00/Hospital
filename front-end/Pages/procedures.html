@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stored Procedures</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar"><div><h1>Stored Procedures</h1><div class="muted"><span id="userName"></span> <span id="userRole"></span></div></div></header>
+        <section class="card">
+          <div class="tabs">
+            <button class="secondary active" data-tab-button="add">Add Patient</button>
+            <button class="secondary" data-tab-button="book">Book Appointment</button>
+            <button class="secondary" data-tab-button="bill">Generate Bill</button>
+            <button class="secondary" data-tab-button="schedule">Doctor Schedule</button>
+            <button class="secondary" data-tab-button="search">Search Patient</button>
+          </div>
+
+          <div data-tab-panel="add">
+            <form id="spAddPatient" class="form">
+              <label>Full Name <input name="fullName" required></label>
+              <label>Date of Birth <input name="dateOfBirth" type="date" required></label>
+              <label>Gender <select name="gender"><option></option><option>Male</option><option>Female</option></select></label>
+              <label>Phone <input name="phoneNumber"></label>
+              <label>Address <input name="address"></label>
+              <label>National ID <input name="nationalId" required></label>
+              <label>Blood Type <input name="bloodType"></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+
+          <div data-tab-panel="book" hidden>
+            <form id="spBookAppointment" class="form">
+              <label>Patient ID <input name="patientId" type="number" min="1" required></label>
+              <label>Doctor ID <input name="doctorId" type="number" min="1" required></label>
+              <label>Date <input name="appointmentDate" type="datetime-local" required></label>
+              <label>Notes <input name="notes"></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+
+          <div data-tab-panel="bill" hidden>
+            <form id="spGenerateBill" class="form">
+              <label>Patient ID <input name="patientId" type="number" min="1" required></label>
+              <label>Total Amount <input name="totalAmount" type="number" min="0" step="0.01" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+
+          <div data-tab-panel="schedule" hidden>
+            <form id="spDoctorSchedule" class="form">
+              <label>Doctor ID <input id="spDoctorId" type="number" min="1" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+
+          <div data-tab-panel="search" hidden>
+            <form id="spSearchPatient" class="form">
+              <label>Keyword <input id="spKeyword" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+
+          <p id="message" class="message"></p>
+          <div class="table-wrap"><table id="resultTable"></table></div>
+        </section>
+      </main>
+    </div>
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script src="../Js/procedures.js"></script>
+  </body>
+</html>

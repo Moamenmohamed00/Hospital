@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Views</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Views</h1>
+            <div class="muted" id="userName"></div>
+          </div>
+        </header>
+
+        <section class="card">
+          <form id="filters" class="filters">
+            <label>
+              View
+              <select id="viewSelect">
+                <option value="doctor-schedule">Doctor Schedule</option>
+                <option value="completed-appointments">Completed Appointments</option>
+                <option value="unpaid-bills">Unpaid Bills</option>
+                <option value="patient-history">Patient History</option>
+              </select>
+            </label>
+            <label id="patientIdLabel">
+              Patient ID
+              <input id="patientId" type="number" min="1">
+            </label>
+            <label id="doctorIdLabel">
+              Doctor ID
+              <input id="doctorId" type="number" min="1">
+            </label>
+            <label id="dateFromLabel">
+              From
+              <input id="fromDate" type="date">
+            </label>
+            <label id="dateToLabel">
+              To
+              <input id="toDate" type="date">
+            </label>
+            <label id="statusLabel">
+              Status
+              <select id="status">
+                <option value="">Any</option>
+                <option>Scheduled</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+              </select>
+            </label>
+            <label>
+              Page Size
+              <select id="pageSize">
+                <option>25</option>
+                <option selected>50</option>
+                <option>100</option>
+                <option>200</option>
+              </select>
+            </label>
+            <button type="submit">Apply</button>
+          </form>
+          <div id="message" class="message"></div>
+          <div class="table-wrap">
+            <table id="dataTable"></table>
+          </div>
+          <div class="pager">
+            <button id="prevPage" class="secondary" type="button">Previous</button>
+            <span id="pageText" class="muted"></span>
+            <button id="nextPage" class="secondary" type="button">Next</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script src="../Js/views.js"></script>
+  </body>
+</html>

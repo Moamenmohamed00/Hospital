@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Functions</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar"><div><h1>Functions</h1><div class="muted"><span id="userName"></span> <span id="userRole"></span></div></div></header>
+        <section class="card">
+          <div class="tabs">
+            <button class="secondary active" data-tab-button="total">Total Bills</button>
+            <button class="secondary" data-tab-button="count">Doctor Count</button>
+            <button class="secondary" data-tab-button="age">Patient Age</button>
+            <button class="secondary" data-tab-button="appointments">Patient Appointments</button>
+            <button class="secondary" data-tab-button="patients">Doctor Patients</button>
+          </div>
+
+          <div data-tab-panel="total">
+            <form id="fnTotalBills" class="form">
+              <label>Patient ID <input id="totalBillsPatientId" type="number" min="1" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+          <div data-tab-panel="count" hidden>
+            <form id="fnDoctorCount" class="form">
+              <label>Doctor ID <input id="countDoctorId" type="number" min="1" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+          <div data-tab-panel="age" hidden>
+            <form id="fnPatientAge" class="form">
+              <label>Date of Birth <input id="ageDateOfBirth" type="date" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+          <div data-tab-panel="appointments" hidden>
+            <form id="fnPatientAppointments" class="form">
+              <label>Patient ID <input id="appointmentsPatientId" type="number" min="1" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+          <div data-tab-panel="patients" hidden>
+            <form id="fnDoctorPatients" class="form">
+              <label>Doctor ID <input id="patientsDoctorId" type="number" min="1" required></label>
+              <button type="submit">Run</button>
+            </form>
+          </div>
+
+          <p id="message" class="message"></p>
+          <div class="table-wrap" style="margin-top: 16px;"><table id="resultTable"></table></div>
+        </section>
+      </main>
+    </div>
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script src="../Js/functions.js"></script>
+  </body>
+</html>

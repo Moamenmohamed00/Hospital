@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Dashboard</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <div class="muted"><span id="userName"></span> <span id="userRole"></span></div>
+          </div>
+          <a class="button secondary" href="views.html">Open Views</a>
+        </header>
+
+        <section class="grid cards">
+          <article class="card">
+            <div class="metric-label">Appointments</div>
+            <div id="totalAppointments" class="metric-value">0</div>
+          </article>
+          <article class="card">
+            <div class="metric-label">Completed</div>
+            <div id="completedAppointments" class="metric-value">0</div>
+          </article>
+          <article class="card">
+            <div class="metric-label">Cancelled</div>
+            <div id="cancelledAppointments" class="metric-value">0</div>
+          </article>
+          <article class="card">
+            <div class="metric-label">Unpaid Bills</div>
+            <div id="unpaidBills" class="metric-value">0</div>
+          </article>
+        </section>
+
+        <section class="grid two" style="margin-top: 16px;">
+          <article class="card">
+            <h2>Daily Activity</h2>
+            <canvas id="dailyChart"></canvas>
+          </article>
+          <article class="card">
+            <h2>Status</h2>
+            <p id="dashboardMessage" class="message"></p>
+            <p class="muted">API: <span id="apiUrl"></span></p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script>
+      document.querySelector("#apiUrl").textContent = API_BASE_URL;
+    </script>
+    <script src="../Js/dashboard.js"></script>
+  </body>
+</html>

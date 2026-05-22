@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patients</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div><h1>Patients</h1><div class="muted"><span id="userName"></span> <span id="userRole"></span></div></div>
+        </header>
+
+        <section class="grid two">
+          <article class="card">
+            <h2>Find Patients</h2>
+            <form id="searchForm" class="form">
+              <label>Search by name or national ID <input id="keyword" required></label>
+              <button type="submit">Search</button>
+            </form>
+            <form id="getByIdForm" class="form" style="margin-top: 14px;">
+              <label>Patient ID <input id="lookupPatientId" type="number" min="1" required></label>
+              <button class="secondary" type="submit">Get By ID</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Create Patient</h2>
+            <p class="muted">Uses the database stored procedure.</p>
+            <form id="createPatientForm" class="form">
+              <label>Full Name <input name="fullName" required></label>
+              <label>Date of Birth <input name="dateOfBirth" type="date" required></label>
+              <label>Gender <select name="gender"><option></option><option>Male</option><option>Female</option></select></label>
+              <label>Phone <input name="phoneNumber"></label>
+              <label>Address <input name="address"></label>
+              <label>National ID <input name="nationalId" required></label>
+              <label>Blood Type <input name="bloodType"></label>
+              <button type="submit">Create</button>
+            </form>
+          </article>
+        </section>
+
+        <section class="grid two" style="margin-top: 16px;">
+          <article class="card">
+            <h2>Update Patient</h2>
+            <form id="updatePatientForm" class="form">
+              <label>Patient ID <input name="patientId" type="number" min="1" required></label>
+              <label>Full Name <input name="fullName" required></label>
+              <label>Date of Birth <input name="dateOfBirth" type="date" required></label>
+              <label>Gender <select name="gender"><option></option><option>Male</option><option>Female</option></select></label>
+              <label>Phone <input name="phoneNumber"></label>
+              <label>Address <input name="address"></label>
+              <label>Blood Type <input name="bloodType"></label>
+              <button type="submit">Update</button>
+            </form>
+          </article>
+          <article class="card">
+            <h2>Delete Patient</h2>
+            <form id="deletePatientForm" class="form">
+              <label>Patient ID <input id="deletePatientId" type="number" min="1" required></label>
+              <button type="submit">Delete</button>
+            </form>
+            <p id="message" class="message"></p>
+          </article>
+        </section>
+
+        <section class="card" style="margin-top: 16px;">
+          <div class="table-wrap"><table id="patientsTable"></table></div>
+        </section>
+      </main>
+    </div>
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script src="../Js/patients.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Login</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body class="login-page">
+    <main class="login-panel">
+      <h1>Hospital System</h1>
+      <p class="muted">Sign in with your hospital account.</p>
+      <form id="loginForm" class="form">
+        <label>
+          API URL
+          <input id="apiBaseUrl" type="url" required>
+        </label>
+        <label>
+          Username
+          <input id="username" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Sign In</button>
+        <div id="message" class="message"></div>
+      </form>
+    </main>
+    <script src="../Js/api.js"></script>
+    <script src="../Js/auth.js"></script>
+  </body>
+</html>

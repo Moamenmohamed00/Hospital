@@ -1,0 +1,53 @@
+# Build and compilation
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.sln.user
+*.csproj.user
+*.csproj.user.*
+
+# IDE specific files
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS specific files
+.DS_Store
+Thumbs.db
+.gitkeep
+
+# Node modules (for front-end)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Database backup and temporary files
+*.bak
+*.backup
+*.tmp
+
+# Logs
+*.log
+logs/
+
+# System files
+desktop.ini
+.directory
+
+# Development artifacts
+*.cache
+dist/
+build/

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Management</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>User Management</h1>
+            <div class="muted"><span id="userName"></span> <span id="userRole"></span></div>
+          </div>
+        </header>
+
+        <section class="grid two">
+          <!-- Register User Card -->
+          <article class="card">
+            <h2>Register New User</h2>
+            <p class="muted">Creates a new user account with role authorization. Password is securely hashed.</p>
+            <form id="registerUserForm" class="form">
+              <label>
+                Username
+                <input name="username" required placeholder="e.g. jdoe">
+              </label>
+              <label>
+                Plain-Text Password
+                <input name="password" type="password" required placeholder="e.g. Password@123">
+              </label>
+              <label>
+                Full Name
+                <input name="fullName" required placeholder="e.g. John Doe">
+              </label>
+              <label>
+                Role
+                <select name="roleId" required>
+                  <option value="1">Admin</option>
+                  <option value="2">Doctor</option>
+                  <option value="3">Receptionist</option>
+                  <option value="4">Accountant</option>
+                </select>
+              </label>
+              <button type="submit">Register User</button>
+            </form>
+            <p id="message" class="message" style="margin-top: 12px;"></p>
+          </article>
+
+          <!-- List of Current Users Card -->
+          <article class="card">
+            <h2>System Users</h2>
+            <p class="muted">All registered accounts in the system.</p>
+            <div class="table-wrap" style="margin-top: 14px;">
+              <table id="usersTable"></table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script src="../Js/users.js"></script>
+  </body>
+</html>

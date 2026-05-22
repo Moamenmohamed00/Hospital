@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Appointments</title>
+    <link rel="stylesheet" href="../Style/main.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Hospital System</div>
+        <nav id="appNav" class="nav"></nav>
+        <nav class="nav"><button id="logoutBtn" type="button">Logout</button></nav>
+      </aside>
+      <main class="main">
+        <header class="topbar"><div><h1>Appointments</h1><div class="muted"><span id="userName"></span> <span id="userRole"></span></div></div></header>
+        <section class="grid two">
+          <article class="card">
+            <h2>Book Appointment</h2>
+            <p class="muted">Uses the database stored procedure.</p>
+            <form id="createAppointmentForm" class="form">
+              <label>Patient ID <input name="patientId" type="number" min="1" required></label>
+              <label>Doctor ID <input name="doctorId" type="number" min="1" required></label>
+              <label>Date <input name="appointmentDate" type="datetime-local" required></label>
+              <label>Notes <input name="notes"></label>
+              <button type="submit">Book</button>
+            </form>
+          </article>
+          <article class="card">
+            <h2>Update Appointment</h2>
+            <form id="updateAppointmentForm" class="form">
+              <label>Appointment ID <input name="appointmentId" type="number" min="1" required></label>
+              <label>Date <input name="appointmentDate" type="datetime-local" required></label>
+              <label>Status <select name="status"><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></label>
+              <label>Notes <input name="notes"></label>
+              <button type="submit">Update</button>
+            </form>
+          </article>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+          <form id="deleteAppointmentForm" class="filters">
+            <label>Delete ID <input id="deleteAppointmentId" type="number" min="1" required></label>
+            <label>Page Size <select id="pageSize"><option>25</option><option selected>50</option><option>100</option><option>200</option></select></label>
+            <button type="submit">Delete</button>
+          </form>
+          <p id="message" class="message"></p>
+          <div class="table-wrap"><table id="appointmentsTable"></table></div>
+          <div class="pager">
+            <button id="prevPage" class="secondary" type="button">Previous</button>
+            <span id="pageText" class="muted"></span>
+            <button id="nextPage" class="secondary" type="button">Next</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../Js/api.js"></script>
+    <script src="../Js/ui.js"></script>
+    <script src="../Js/appointments.js"></script>
+  </body>
+</html>
